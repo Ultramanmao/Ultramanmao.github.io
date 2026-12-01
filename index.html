@@ -54,7 +54,7 @@
   <h1>🧠 AI Pipeline Local <span>/ Ultramanmao</span></h1>
   <div class="sub">Reproducible local AI image &amp; video pipeline logs on an 8 GB RTX 5060 Laptop — Windows 11 native. Real results, real pitfalls.</div>
   <div class="stats">
-    <div class="stat"><b>49</b> releases</div>
+    <div class="stat"><b>50</b> releases</div>
     <div class="stat"><b>22</b> pipelines documented</div>
     <div class="stat"><b>3</b> GPU: RTX 5060 Laptop, 8 GB</div>
     <div class="stat">OS: <b>Windows 11</b> native · CUDA cu132</div>
@@ -116,6 +116,7 @@
 <tr><td class="num">47</td><td>2026-11-16</td><td><a href="https://github.com/Ultramanmao/ai-pipeline-local/releases/tag/v47.0">v47.0</a></td><td>VibeVoice-ASR-BitNet on CPU: 1.58 GB and RTF 0.375 — and the Timestamps That Never Show Up</td><td><span class="badge badge-green">Published</span></td></tr>
 <tr><td class="num">48</td><td>2026-11-17</td><td><a href="https://github.com/Ultramanmao/ai-pipeline-local/releases/tag/v48.0">v48.0</a></td><td>A 58.8 s Vertical Narrated Video on 8 GB — Seven Segments, No Video Editor, and the Numerals the TTS Kept Misreading</td><td><span class="badge badge-green">Published</span></td></tr>
 <tr><td class="num">49</td><td>2026-11-28</td><td><a href="https://github.com/Ultramanmao/ai-pipeline-local/releases/tag/v49.0">v49.0</a></td><td>llama.cpp 1.0 on 8 GB — 5 Models, Same Params: Reads Up to +32%, One Gen Path −42%, and Up to 881 MiB Back</td><td><span class="badge badge-green">Published</span></td></tr>
+<tr><td class="num">50</td><td>2026-12-01</td><td><a href="https://github.com/Ultramanmao/ai-pipeline-local/releases/tag/v50.0">v50.0</a></td><td>DFlash2 Speculative Decoding on 8 GB — 54 Runs, Six Configs: 3.5–7.5× Slower, and the CPU-Draft Theory I Retracted</td><td><span class="badge badge-green">Published</span></td></tr>
   </tbody>
 </table>
 
@@ -200,6 +201,7 @@
 <li><span class="t-date">2026-11-16</span><br><span class="t-tag">v47.0</span> VibeVoice-ASR-BitNet CPU ASR: 1.58 GB GGUF transcribes at RTF 0.375 (8 threads) and beats the FunASR subtitle chain on text (CER 2.84% vs 4.58%) — but the who-spoke-when JSON is 7B-only, the BitNet build emits zero timestamps, and 116 s single-pass deterministically drops the last 6 of 31 sentences. VAD fallback timestamps land 0.050 s from FunASR sentence starts; per-sentence mode without context collapses to 20.83% CER.</li>
 <li><span class="t-date">2026-11-17</span><br><span class="t-tag">v48.0</span> A 58.8 s vertical narrated video on one 8 GB laptop, zero video-editor time: the AI host works as metronome only (opening, two 2.5 s beats, closing = 22.4 s of H3 render at 1.6-2.2 GPU-min per output second), all information rides on CPU-rendered Remotion number cards (36.4 s), and the traps are text-data traps — dual spoken/display numeral fields (TTS misreads Arabic digits), subtitle offsets measured after -shortest muxing, and the picture-in-picture talking head that had to go.</li>
 <li><span class="t-date">2026-11-28</span><br><span class="t-tag">v49.0</span> llama.cpp 1.0 on one 8 GB laptop, 5 models through one same-params matrix (b12316 -> b12359 = the v1.0.0 commit): prefill +1% to +32% and VRAM -169 to -881 MiB on all four loadable models, but generation splits - one IQ1_S quantization drops 42% (34.6 -> 19.9 t/s) - plus two traps: the v1.0.0 tag ships no binaries (nightly b12359 is the real artifact, pin by commit), and a ternary PTQ1 model that will not load on any of three builds, so it is not a regression.</li>
+<li><span class="t-date">2026-12-01</span><br><span class="t-tag">v50.0</span> DFlash2 + BeeLlama v0.5.0 speculative decoding, 6 configs / 54 runs on one 8 GB laptop: every speculative config runs 3.5-7.5x SLOWER than plain generation (0.13-0.29x geomean), and moving the draft from CPU to GPU is not the lever (0.165x vs 0.151x - a retraction of the CPU-draft theory). What does improve: BeeLlama prefill +13% to +24%. KVarN at 8K costs 4x prefill and saves 0 MiB. Community +16-25% DFlash claims did not transfer to this rig; acceptance rates inverted the predictability intuition (translation 54% best, list 30% worst).</li>
 </ul>
 
 <h2>📖 About</h2>
