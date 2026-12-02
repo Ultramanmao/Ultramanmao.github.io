@@ -54,7 +54,7 @@
   <h1>🧠 AI Pipeline Local <span>/ Ultramanmao</span></h1>
   <div class="sub">Reproducible local AI image &amp; video pipeline logs on an 8 GB RTX 5060 Laptop — Windows 11 native. Real results, real pitfalls.</div>
   <div class="stats">
-    <div class="stat"><b>50</b> releases</div>
+    <div class="stat"><b>51</b> releases</div>
     <div class="stat"><b>22</b> pipelines documented</div>
     <div class="stat"><b>3</b> GPU: RTX 5060 Laptop, 8 GB</div>
     <div class="stat">OS: <b>Windows 11</b> native · CUDA cu132</div>
@@ -117,6 +117,7 @@
 <tr><td class="num">48</td><td>2026-11-17</td><td><a href="https://github.com/Ultramanmao/ai-pipeline-local/releases/tag/v48.0">v48.0</a></td><td>A 58.8 s Vertical Narrated Video on 8 GB — Seven Segments, No Video Editor, and the Numerals the TTS Kept Misreading</td><td><span class="badge badge-green">Published</span></td></tr>
 <tr><td class="num">49</td><td>2026-11-28</td><td><a href="https://github.com/Ultramanmao/ai-pipeline-local/releases/tag/v49.0">v49.0</a></td><td>llama.cpp 1.0 on 8 GB — 5 Models, Same Params: Reads Up to +32%, One Gen Path −42%, and Up to 881 MiB Back</td><td><span class="badge badge-green">Published</span></td></tr>
 <tr><td class="num">50</td><td>2026-12-01</td><td><a href="https://github.com/Ultramanmao/ai-pipeline-local/releases/tag/v50.0">v50.0</a></td><td>DFlash2 Speculative Decoding on 8 GB — 54 Runs, Six Configs: 3.5–7.5× Slower, and the CPU-Draft Theory I Retracted</td><td><span class="badge badge-green">Published</span></td></tr>
+<tr><td class="num">51</td><td>2026-12-02</td><td><a href="https://github.com/Ultramanmao/ai-pipeline-local/releases/tag/v51.0">v51.0</a></td><td>Bonsai 2.5 on 8 GB — 30/30 from a 6 GB Ternary Quant, MTP at 1.97×, and the 1-Bit Model That Collapsed to 14/30</td><td><span class="badge badge-green">Published</span></td></tr>
   </tbody>
 </table>
 
@@ -202,6 +203,7 @@
 <li><span class="t-date">2026-11-17</span><br><span class="t-tag">v48.0</span> A 58.8 s vertical narrated video on one 8 GB laptop, zero video-editor time: the AI host works as metronome only (opening, two 2.5 s beats, closing = 22.4 s of H3 render at 1.6-2.2 GPU-min per output second), all information rides on CPU-rendered Remotion number cards (36.4 s), and the traps are text-data traps — dual spoken/display numeral fields (TTS misreads Arabic digits), subtitle offsets measured after -shortest muxing, and the picture-in-picture talking head that had to go.</li>
 <li><span class="t-date">2026-11-28</span><br><span class="t-tag">v49.0</span> llama.cpp 1.0 on one 8 GB laptop, 5 models through one same-params matrix (b12316 -> b12359 = the v1.0.0 commit): prefill +1% to +32% and VRAM -169 to -881 MiB on all four loadable models, but generation splits - one IQ1_S quantization drops 42% (34.6 -> 19.9 t/s) - plus two traps: the v1.0.0 tag ships no binaries (nightly b12359 is the real artifact, pin by commit), and a ternary PTQ1 model that will not load on any of three builds, so it is not a regression.</li>
 <li><span class="t-date">2026-12-01</span><br><span class="t-tag">v50.0</span> DFlash2 + BeeLlama v0.5.0 speculative decoding, 6 configs / 54 runs on one 8 GB laptop: every speculative config runs 3.5-7.5x SLOWER than plain generation (0.13-0.29x geomean), and moving the draft from CPU to GPU is not the lever (0.165x vs 0.151x - a retraction of the CPU-draft theory). What does improve: BeeLlama prefill +13% to +24%. KVarN at 8K costs 4x prefill and saves 0 MiB. Community +16-25% DFlash claims did not transfer to this rig; acceptance rates inverted the predictability intuition (translation 54% best, list 30% worst).</li>
+<li><span class="t-date">2026-12-02</span><br><span class="t-tag">v51.0</span> Bonsai 2.5 27B on one 8 GB laptop: a 5.99 GB ternary (1.75 bpw) quant of Qwen3.8-27B scores 30/30 on the frozen 30-question set and 26/28 on a Chinese 12-question set at 47 t/s, while the same base at 1-bit (UD-IQ1_S, 6.18 GB) collapses to 14/30 with 11 empty answers. The MTP head runs at 1.97x (A/B median 93.69 vs 47.61 tok/s) with zero OOMs on the 8 GB card. A 14-model field under one frozen protocol: a 9B ties the 27B at 54 t/s, a 2.13 bpw quant is both slower and lower, and one model dies with 29/30 empty answers.</li>
 </ul>
 
 <h2>📖 About</h2>
